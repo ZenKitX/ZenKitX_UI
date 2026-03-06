@@ -1,0 +1,18 @@
+# Files to exclude from pub.dev publication
+
+# Development files
+REFACTORING_COMPLETE.md
+IMPROVEMENTS.md
+
+# Build artifacts
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+pubspec.lock
+
+# IDE
+.idea/
+*.iml
+.vscode/
