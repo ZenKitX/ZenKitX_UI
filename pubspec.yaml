@@ -1,0 +1,21 @@
+name: zen_ui_kit
+description: A beautiful Neumorphic UI component library with Zen-inspired design for Flutter applications. Features InheritedWidget theme system, smooth animations, light/dark themes, and customizable components.
+version: 0.2.0
+homepage: https://github.com/ZenKitX/ZenUIKit
+repository: https://github.com/ZenKitX/ZenUIKit
+issue_tracker: https://github.com/ZenKitX/ZenUIKit/issues
+
+environment:
+  sdk: '>=3.11.0 <4.0.0'
+  flutter: ">=3.41.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
