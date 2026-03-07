@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import '../theme/zen_theme.dart';
 
 /// A Neumorphic-style display widget for showing text or numbers
-/// 
+///
 /// Features:
 /// - Inset neumorphic effect
 /// - Blinking cursor animation
 /// - Primary and secondary text support
 /// - Customizable text alignment
-/// 
+///
 /// Example:
 /// ```dart
 /// ZenDisplay(
@@ -19,37 +19,37 @@ import '../theme/zen_theme.dart';
 class ZenDisplay extends StatelessWidget {
   /// Primary text to display (required)
   final String primaryText;
-  
+
   /// Secondary text to display (optional)
   final String? secondaryText;
-  
+
   /// Display width
   final double? width;
-  
+
   /// Display height
   final double? height;
-  
+
   /// Padding inside the display
   final EdgeInsetsGeometry? padding;
-  
+
   /// Margin outside the display
   final EdgeInsetsGeometry? margin;
-  
+
   /// Border radius
   final double borderRadius;
-  
+
   /// Custom primary text style
   final TextStyle? primaryTextStyle;
-  
+
   /// Custom secondary text style
   final TextStyle? secondaryTextStyle;
-  
+
   /// Text alignment
   final TextAlign textAlign;
-  
+
   /// Custom background color (overrides theme)
   final Color? backgroundColor;
-  
+
   /// Whether to show blinking cursor
   final bool showCursor;
 
@@ -89,13 +89,14 @@ class ZenDisplay extends StatelessWidget {
         crossAxisAlignment: textAlign == TextAlign.right
             ? CrossAxisAlignment.end
             : (textAlign == TextAlign.left
-                ? CrossAxisAlignment.start
-                : CrossAxisAlignment.center),
+                  ? CrossAxisAlignment.start
+                  : CrossAxisAlignment.center),
         children: [
           if (secondaryText != null)
             Text(
               secondaryText!,
-              style: secondaryTextStyle ??
+              style:
+                  secondaryTextStyle ??
                   theme.typography.body2.copyWith(
                     color: theme.colors.textSecondary,
                   ),
@@ -106,13 +107,14 @@ class ZenDisplay extends StatelessWidget {
             mainAxisAlignment: textAlign == TextAlign.right
                 ? MainAxisAlignment.end
                 : (textAlign == TextAlign.left
-                    ? MainAxisAlignment.start
-                    : MainAxisAlignment.center),
+                      ? MainAxisAlignment.start
+                      : MainAxisAlignment.center),
             children: [
               Flexible(
                 child: Text(
                   primaryText,
-                  style: primaryTextStyle ??
+                  style:
+                      primaryTextStyle ??
                       theme.typography.h1.copyWith(
                         color: theme.colors.textPrimary,
                       ),
@@ -120,10 +122,7 @@ class ZenDisplay extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
-              if (showCursor)
-                _BlinkingCursor(
-                  color: theme.colors.textPrimary,
-                ),
+              if (showCursor) _BlinkingCursor(color: theme.colors.textPrimary),
             ],
           ),
         ],

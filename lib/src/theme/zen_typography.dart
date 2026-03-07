@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 /// Zen-inspired typography system
-/// 
+///
 /// Provides complete text style hierarchy following Zen design principles:
 /// - Clean, readable fonts
 /// - Appropriate spacing and sizing

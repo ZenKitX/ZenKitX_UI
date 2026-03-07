@@ -10,11 +10,7 @@ void main() {
           home: ZenTheme(
             data: ZenThemeData.light(),
             child: const Scaffold(
-              body: ZenContainer(
-                width: 100,
-                height: 100,
-                child: Text('Test'),
-              ),
+              body: ZenContainer(width: 100, height: 100, child: Text('Test')),
             ),
           ),
         ),

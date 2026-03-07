@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import '../theme/zen_theme.dart';
 
 /// A beautiful Neumorphic-style button with Zen-inspired design
-/// 
+///
 /// Features:
 /// - Smooth press animation
 /// - Neumorphic shadow effects
 /// - Customizable colors and sizes
 /// - Support for circular and rectangular shapes
 /// - Optional accent/highlight style
-/// 
+///
 /// Example:
 /// ```dart
 /// ZenButton(
@@ -20,40 +20,40 @@ import '../theme/zen_theme.dart';
 class ZenButton extends StatefulWidget {
   /// The widget to display inside the button
   final Widget child;
-  
+
   /// Callback when button is tapped
   final VoidCallback? onTap;
-  
+
   /// Button width (null for auto-sizing)
   final double? width;
-  
+
   /// Button height (null for auto-sizing)
   final double? height;
-  
+
   /// Button shape
   final ZenButtonShape shape;
-  
+
   /// Button style variant
   final ZenButtonStyle style;
-  
+
   /// Custom background color (overrides theme)
   final Color? backgroundColor;
-  
+
   /// Custom text color (overrides theme)
   final Color? textColor;
-  
+
   /// Padding inside the button
   final EdgeInsetsGeometry? padding;
-  
+
   /// Border radius (only for rectangular shape)
   final double? borderRadius;
-  
+
   /// Whether the button is enabled
   final bool enabled;
-  
+
   /// Animation duration for press effect
   final Duration animationDuration;
-  
+
   /// Scale factor when pressed (0.0 to 1.0)
   final double pressedScale;
 
@@ -78,7 +78,8 @@ class ZenButton extends StatefulWidget {
   State<ZenButton> createState() => _ZenButtonState();
 }
 
-class _ZenButtonState extends State<ZenButton> with SingleTickerProviderStateMixin {
+class _ZenButtonState extends State<ZenButton>
+    with SingleTickerProviderStateMixin {
   bool _isPressed = false;
   late AnimationController _scaleController;
   late Animation<double> _scaleAnimation;
@@ -90,15 +91,10 @@ class _ZenButtonState extends State<ZenButton> with SingleTickerProviderStateMix
       duration: widget.animationDuration,
       vsync: this,
     );
-    _scaleAnimation = Tween<double>(
-      begin: 1.0,
-      end: widget.pressedScale,
-    ).animate(
-      CurvedAnimation(
-        parent: _scaleController,
-        curve: Curves.easeInOut,
-      ),
-    );
+    _scaleAnimation = Tween<double>(begin: 1.0, end: widget.pressedScale)
+        .animate(
+          CurvedAnimation(parent: _scaleController, curve: Curves.easeInOut),
+        );
   }
 
   @override
@@ -130,12 +126,14 @@ class _ZenButtonState extends State<ZenButton> with SingleTickerProviderStateMix
   Widget build(BuildContext context) {
     final theme = ZenTheme.of(context);
     final isAccent = widget.style == ZenButtonStyle.accent;
-    
+
     // Determine colors based on theme and style
-    final backgroundColor = widget.backgroundColor ??
+    final backgroundColor =
+        widget.backgroundColor ??
         (isAccent ? theme.colors.accent : theme.colors.surface);
-    
-    final textColor = widget.textColor ??
+
+    final textColor =
+        widget.textColor ??
         (isAccent ? Colors.white : theme.colors.textPrimary);
 
     return GestureDetector(
@@ -161,8 +159,8 @@ class _ZenButtonState extends State<ZenButton> with SingleTickerProviderStateMix
             boxShadow: isAccent
                 ? [] // Accent buttons don't have shadows
                 : (_isPressed
-                    ? theme.shadows.neumorphicPressed
-                    : theme.shadows.neumorphic),
+                      ? theme.shadows.neumorphicPressed
+                      : theme.shadows.neumorphic),
           ),
           child: DefaultTextStyle(
             style: TextStyle(color: textColor),
@@ -181,7 +179,7 @@ class _ZenButtonState extends State<ZenButton> with SingleTickerProviderStateMix
 enum ZenButtonShape {
   /// Circular button
   circle,
-  
+
   /// Rectangular button with rounded corners
   rectangle,
 }
@@ -190,7 +188,7 @@ enum ZenButtonShape {
 enum ZenButtonStyle {
   /// Normal neumorphic style with shadows
   normal,
-  
+
   /// Accent/highlight style without shadows
   accent,
 }

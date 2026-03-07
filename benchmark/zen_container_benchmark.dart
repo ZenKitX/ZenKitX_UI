@@ -6,27 +6,25 @@ void main() {
   group('ZenContainer Benchmark', () {
     testWidgets('Container creation performance', (WidgetTester tester) async {
       final stopwatch = Stopwatch()..start();
-      
+
       await tester.pumpWidget(
         MaterialApp(
           home: ZenTheme(
             data: ZenThemeData.light(),
             child: const Scaffold(
-              body: ZenContainer(
-                child: Text('Test Container'),
-              ),
+              body: ZenContainer(child: Text('Test Container')),
             ),
           ),
         ),
       );
-      
+
       stopwatch.stop();
       print('ZenContainer creation time: ${stopwatch.elapsedMicroseconds}μs');
     });
 
     testWidgets('Multiple containers rendering', (WidgetTester tester) async {
       final stopwatch = Stopwatch()..start();
-      
+
       await tester.pumpWidget(
         MaterialApp(
           home: ZenTheme(
@@ -37,39 +35,37 @@ void main() {
                   crossAxisCount: 3,
                 ),
                 itemCount: 50,
-                itemBuilder: (context, index) => ZenContainer(
-                  child: Text('Container $index'),
-                ),
+                itemBuilder: (context, index) =>
+                    ZenContainer(child: Text('Container $index')),
               ),
             ),
           ),
         ),
       );
-      
+
       stopwatch.stop();
-      print('50 ZenContainers rendering time: ${stopwatch.elapsedMicroseconds}μs');
+      print(
+        '50 ZenContainers rendering time: ${stopwatch.elapsedMicroseconds}μs',
+      );
     });
 
     testWidgets('Container with different depths', (WidgetTester tester) async {
-      final depths = [ZenDepth.flat, ZenDepth.raised, ZenDepth.sunken];
-      
+      final depths = [ZenDepth.flat, ZenDepth.raised, ZenDepth.inset];
+
       for (final depth in depths) {
         final stopwatch = Stopwatch()..start();
-        
+
         await tester.pumpWidget(
           MaterialApp(
             home: ZenTheme(
               data: ZenThemeData.light(),
               child: Scaffold(
-                body: ZenContainer(
-                  depth: depth,
-                  child: const Text('Test'),
-                ),
+                body: ZenContainer(depth: depth, child: const Text('Test')),
               ),
             ),
           ),
         );
-        
+
         stopwatch.stop();
         print('ZenContainer with $depth: ${stopwatch.elapsedMicroseconds}μs');
       }

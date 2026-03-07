@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
 /// Zen-inspired color palette for light and dark themes
-/// 
+///
 /// Provides two complete color schemes:
 /// - Sand Garden (沙石庭院) - Light theme with warm sand tones
 /// - Night Bamboo Forest (夜间竹林) - Dark theme with deep bamboo green-gray
-/// 
+///
 /// Usage:
 /// ```dart
 /// final theme = ZenTheme.of(context);
@@ -72,7 +72,7 @@ class ZenColors {
   });
 
   /// Sand Garden - Light theme
-  /// 
+  ///
   /// Warm sand background with ink text and bamboo green accents
   factory ZenColors.sandGarden() {
     return const ZenColors(
@@ -94,7 +94,7 @@ class ZenColors {
   }
 
   /// Night Bamboo Forest - Dark theme
-  /// 
+  ///
   /// Deep bamboo green-gray background with moonlight text
   factory ZenColors.bambooForest() {
     return const ZenColors(

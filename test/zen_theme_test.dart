@@ -4,7 +4,9 @@ import 'package:zen_ui_kit/zen_ui_kit.dart';
 
 void main() {
   group('ZenTheme', () {
-    testWidgets('provides theme data to descendants', (WidgetTester tester) async {
+    testWidgets('provides theme data to descendants', (
+      WidgetTester tester,
+    ) async {
       late ZenThemeData capturedTheme;
 
       await tester.pumpWidget(
@@ -27,7 +29,9 @@ void main() {
       expect(capturedTheme.shadows, isA<ZenShadows>());
     });
 
-    testWidgets('light theme has correct brightness', (WidgetTester tester) async {
+    testWidgets('light theme has correct brightness', (
+      WidgetTester tester,
+    ) async {
       late ZenThemeData capturedTheme;
 
       await tester.pumpWidget(
@@ -47,7 +51,9 @@ void main() {
       expect(capturedTheme.brightness, Brightness.light);
     });
 
-    testWidgets('dark theme has correct brightness', (WidgetTester tester) async {
+    testWidgets('dark theme has correct brightness', (
+      WidgetTester tester,
+    ) async {
       late ZenThemeData capturedTheme;
 
       await tester.pumpWidget(
@@ -242,8 +248,14 @@ void main() {
       final shadows = ZenShadows(colors: colors);
 
       expect(shadows.neumorphic.length, 2);
-      expect(shadows.neumorphic[0].color.withValues(alpha: 1.0), colors.shadowDark.withValues(alpha: 1.0));
-      expect(shadows.neumorphic[1].color.withValues(alpha: 1.0), colors.shadowLight.withValues(alpha: 1.0));
+      expect(
+        shadows.neumorphic[0].color.withValues(alpha: 1.0),
+        colors.shadowDark.withValues(alpha: 1.0),
+      );
+      expect(
+        shadows.neumorphic[1].color.withValues(alpha: 1.0),
+        colors.shadowLight.withValues(alpha: 1.0),
+      );
     });
   });
 

@@ -8,10 +8,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            body: ZenButton(
-              child: const Text('Test Button'),
-              onTap: () {},
-            ),
+            body: ZenButton(child: const Text('Test Button'), onTap: () {}),
           ),
         ),
       );
@@ -39,7 +36,9 @@ void main() {
       expect(tapped, true);
     });
 
-    testWidgets('does not call onTap when disabled', (WidgetTester tester) async {
+    testWidgets('does not call onTap when disabled', (
+      WidgetTester tester,
+    ) async {
       bool tapped = false;
 
       await tester.pumpWidget(

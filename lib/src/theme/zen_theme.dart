@@ -4,9 +4,9 @@ import 'zen_typography.dart';
 import 'zen_shadows.dart';
 
 /// Zen Theme System
-/// 
+///
 /// Provides complete theme configuration using InheritedWidget pattern.
-/// 
+///
 /// Usage:
 /// ```dart
 /// MaterialApp(
@@ -20,22 +20,18 @@ class ZenTheme extends InheritedWidget {
   /// Theme data
   final ZenThemeData data;
 
-  const ZenTheme({
-    super.key,
-    required this.data,
-    required super.child,
-  });
+  const ZenTheme({super.key, required this.data, required super.child});
 
   /// Get theme data from context
-  /// 
+  ///
   /// Usage:
   /// ```dart
   /// final theme = ZenTheme.of(context);
   /// final color = theme.colors.primary;
   /// ```
   static ZenThemeData of(BuildContext context) {
-    final ZenTheme? theme =
-        context.dependOnInheritedWidgetOfExactType<ZenTheme>();
+    final ZenTheme? theme = context
+        .dependOnInheritedWidgetOfExactType<ZenTheme>();
     return theme?.data ?? ZenThemeData.light();
   }
 
@@ -46,7 +42,7 @@ class ZenTheme extends InheritedWidget {
 }
 
 /// Zen Theme Data
-/// 
+///
 /// Contains all theme configuration including colors, typography, and shadows.
 class ZenThemeData {
   /// Color configuration

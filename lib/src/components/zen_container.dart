@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import '../theme/zen_theme.dart';
 
 /// A Neumorphic-style container with Zen-inspired design
-/// 
+///
 /// Features:
 /// - Multiple depth effects (flat, raised, inset)
 /// - Multiple shapes (circle, rectangle, rounded rectangle)
 /// - Adjustable shadow intensity
 /// - Fully customizable
-/// 
+///
 /// Example:
 /// ```dart
 /// ZenContainer(
@@ -19,31 +19,31 @@ import '../theme/zen_theme.dart';
 class ZenContainer extends StatelessWidget {
   /// The widget to display inside the container
   final Widget? child;
-  
+
   /// Container width
   final double? width;
-  
+
   /// Container height
   final double? height;
-  
+
   /// Padding inside the container
   final EdgeInsetsGeometry? padding;
-  
+
   /// Margin outside the container
   final EdgeInsetsGeometry? margin;
-  
+
   /// Container shape
   final ZenContainerShape shape;
-  
+
   /// Depth effect
   final ZenDepth depth;
-  
+
   /// Border radius (for rectangle and rounded rectangle shapes)
   final double? borderRadius;
-  
+
   /// Custom background color (overrides theme)
   final Color? backgroundColor;
-  
+
   /// Shadow intensity (0.0 to 1.0)
   final double intensity;
 
@@ -119,10 +119,10 @@ class ZenContainer extends StatelessWidget {
 enum ZenContainerShape {
   /// Circular container
   circle,
-  
+
   /// Rectangle with sharp corners
   rectangle,
-  
+
   /// Rectangle with rounded corners
   roundedRectangle,
 }
@@ -131,10 +131,10 @@ enum ZenContainerShape {
 enum ZenDepth {
   /// No shadow (flat)
   flat,
-  
+
   /// Raised with outer shadows
   raised,
-  
+
   /// Recessed with inner shadows
   inset,
 }
