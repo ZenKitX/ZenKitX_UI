@@ -45,7 +45,9 @@ void main() {
       expect(tapped, true);
     });
 
-    testWidgets('does not call onTap when disabled', (WidgetTester tester) async {
+    testWidgets('does not call onTap when disabled', (
+      WidgetTester tester,
+    ) async {
       bool tapped = false;
 
       await tester.pumpWidget(

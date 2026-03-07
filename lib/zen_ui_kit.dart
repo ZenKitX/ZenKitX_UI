@@ -50,7 +50,7 @@
 /// For complete theme management, use ZenThemeKit package:
 /// ```dart
 /// import 'package:zen_theme_kit/zen_theme_kit.dart';
-/// 
+///
 /// ZenTheme(
 ///   data: ZenThemeData.sandGarden(),
 ///   child: MyApp(),

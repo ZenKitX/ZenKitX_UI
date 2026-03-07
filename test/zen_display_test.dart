@@ -8,11 +8,7 @@ void main() {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
-            body: ZenDisplay(
-              primaryText: '123.45',
-              width: 200,
-              height: 150,
-            ),
+            body: ZenDisplay(primaryText: '123.45', width: 200, height: 150),
           ),
         ),
       );
@@ -21,7 +17,9 @@ void main() {
       expect(find.text('123.45'), findsOneWidget);
     });
 
-    testWidgets('renders primary and secondary text', (WidgetTester tester) async {
+    testWidgets('renders primary and secondary text', (
+      WidgetTester tester,
+    ) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(

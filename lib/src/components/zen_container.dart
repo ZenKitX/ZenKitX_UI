@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import '../theme/zen_shadows.dart';
 
 /// A Neumorphic-style container with Zen-inspired design
-/// 
+///
 /// Features:
 /// - Multiple depth effects (flat, raised, inset)
 /// - Multiple shapes (circle, rectangle, rounded rectangle)
 /// - Adjustable shadow intensity
 /// - Fully customizable
-/// 
+///
 /// Example:
 /// ```dart
 /// ZenContainer(
@@ -22,37 +22,37 @@ import '../theme/zen_shadows.dart';
 class ZenContainer extends StatelessWidget {
   /// The widget to display inside the container
   final Widget? child;
-  
+
   /// Container width
   final double? width;
-  
+
   /// Container height
   final double? height;
-  
+
   /// Padding inside the container
   final EdgeInsetsGeometry? padding;
-  
+
   /// Margin outside the container
   final EdgeInsetsGeometry? margin;
-  
+
   /// Container shape
   final ZenContainerShape shape;
-  
+
   /// Depth effect
   final ZenDepth depth;
-  
+
   /// Border radius (for rectangle and rounded rectangle shapes)
   final double? borderRadius;
-  
+
   /// Background color (required)
   final Color backgroundColor;
-  
+
   /// Light shadow color for neumorphic effect (required for raised/inset depth)
   final Color? shadowLight;
-  
+
   /// Dark shadow color for neumorphic effect (required for raised/inset depth)
   final Color? shadowDark;
-  
+
   /// Shadow intensity (0.0 to 1.0)
   final double intensity;
 
@@ -71,9 +71,9 @@ class ZenContainer extends StatelessWidget {
     this.shadowDark,
     this.intensity = 1.0,
   }) : assert(
-          depth == ZenDepth.flat || (shadowLight != null && shadowDark != null),
-          'shadowLight and shadowDark are required for raised/inset depth',
-        );
+         depth == ZenDepth.flat || (shadowLight != null && shadowDark != null),
+         'shadowLight and shadowDark are required for raised/inset depth',
+       );
 
   @override
   Widget build(BuildContext context) {
@@ -84,7 +84,7 @@ class ZenContainer extends StatelessWidget {
         shadowLight: shadowLight!,
         shadowDark: shadowDark!,
       );
-      
+
       switch (depth) {
         case ZenDepth.raised:
           shadows = zenShadows.neumorphic;
@@ -136,10 +136,10 @@ class ZenContainer extends StatelessWidget {
 enum ZenContainerShape {
   /// Circular container
   circle,
-  
+
   /// Rectangle with sharp corners
   rectangle,
-  
+
   /// Rectangle with rounded corners
   roundedRectangle,
 }
@@ -148,10 +148,10 @@ enum ZenContainerShape {
 enum ZenDepth {
   /// No shadow (flat)
   flat,
-  
+
   /// Raised with outer shadows
   raised,
-  
+
   /// Recessed with inner shadows
   inset,
 }

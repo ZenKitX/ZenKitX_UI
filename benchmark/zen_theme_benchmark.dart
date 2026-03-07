@@ -3,108 +3,103 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:zen_ui_kit/zen_ui_kit.dart';
 
 void main() {
-  group('ZenTheme Benchmark', () {
-    testWidgets('Theme creation performance', (WidgetTester tester) async {
+  group('ZenUIKit Component Benchmark', () {
+    testWidgets('Shadow system creation performance', (
+      WidgetTester tester,
+    ) async {
       final stopwatch = Stopwatch()..start();
-      
-      final theme = ZenThemeData.light();
-      
+
+      final shadows = ZenShadows(
+        shadowLight: Colors.white,
+        shadowDark: Colors.grey[400]!,
+      );
+
       stopwatch.stop();
-      print('ZenThemeData.light() creation time: ${stopwatch.elapsedMicroseconds}μs');
-      
-      expect(theme, isNotNull);
+      print(
+        'ZenShadows creation time: ${stopwatch.elapsedMicroseconds}μs',
+      );
+
+      expect(shadows, isNotNull);
     });
 
-    testWidgets('Theme switching performance', (WidgetTester tester) async {
+    testWidgets('Color parameter passing performance', (
+      WidgetTester tester,
+    ) async {
+      final stopwatch = Stopwatch()..start();
+
       await tester.pumpWidget(
         MaterialApp(
-          home: ZenTheme(
-            data: ZenThemeData.light(),
-            child: const Scaffold(
-              body: Text('Test'),
+          home: Scaffold(
+            body: ZenContainer(
+              backgroundColor: Colors.grey[300]!,
+              shadowLight: Colors.white,
+              shadowDark: Colors.grey[400]!,
+              child: const Text('Test'),
             ),
           ),
         ),
       );
 
-      final stopwatch = Stopwatch()..start();
-      
-      await tester.pumpWidget(
-        MaterialApp(
-          home: ZenTheme(
-            data: ZenThemeData.dark(),
-            child: const Scaffold(
-              body: Text('Test'),
-            ),
-          ),
-        ),
-      );
-      
       await tester.pump();
-      
+
       stopwatch.stop();
-      print('Theme switching time: ${stopwatch.elapsedMicroseconds}μs');
+      print('Direct color parameters time: ${stopwatch.elapsedMicroseconds}μs');
     });
 
-    testWidgets('Theme.of() lookup performance', (WidgetTester tester) async {
-      late ZenThemeData theme;
-      
-      await tester.pumpWidget(
-        MaterialApp(
-          home: ZenTheme(
-            data: ZenThemeData.light(),
-            child: Builder(
-              builder: (context) {
-                final stopwatch = Stopwatch()..start();
-                
-                for (int i = 0; i < 1000; i++) {
-                  theme = ZenTheme.of(context);
-                }
-                
-                stopwatch.stop();
-                print('1000 ZenTheme.of() lookups: ${stopwatch.elapsedMicroseconds}μs');
-                
-                return const Text('Test');
-              },
-            ),
-          ),
-        ),
-      );
-      
-      expect(theme, isNotNull);
-    });
-
-    testWidgets('Complex widget tree with theme', (WidgetTester tester) async {
+    testWidgets('Multiple shadow calculations', (WidgetTester tester) async {
       final stopwatch = Stopwatch()..start();
-      
+
+      for (int i = 0; i < 1000; i++) {
+        ZenShadows(
+          shadowLight: Colors.white,
+          shadowDark: Colors.grey[400]!,
+        );
+      }
+
+      stopwatch.stop();
+      print(
+        '1000 ZenShadows creations: ${stopwatch.elapsedMicroseconds}μs',
+      );
+    });
+
+    testWidgets('Complex widget tree with components', (
+      WidgetTester tester,
+    ) async {
+      final stopwatch = Stopwatch()..start();
+
       await tester.pumpWidget(
         MaterialApp(
-          home: ZenTheme(
-            data: ZenThemeData.light(),
-            child: Scaffold(
-              body: Column(
-                children: List.generate(
-                  20,
-                  (index) => Row(
-                    children: [
-                      ZenButton(
-                        onPressed: () {},
-                        child: Text('Button $index'),
-                      ),
-                      ZenContainer(
-                        child: Text('Container $index'),
-                      ),
-                    ],
-                  ),
+          home: Scaffold(
+            body: Column(
+              children: List.generate(
+                20,
+                (index) => Row(
+                  children: [
+                    ZenButton(
+                      backgroundColor: Colors.grey[300]!,
+                      shadowLight: Colors.white,
+                      shadowDark: Colors.grey[400]!,
+                      onTap: () {},
+                      child: Text('Button $index'),
+                    ),
+                    ZenContainer(
+                      backgroundColor: Colors.grey[300]!,
+                      shadowLight: Colors.white,
+                      shadowDark: Colors.grey[400]!,
+                      child: Text('Container $index'),
+                    ),
+                  ],
                 ),
               ),
             ),
           ),
         ),
       );
-      
+
       stopwatch.stop();
-      print('Complex widget tree rendering: ${stopwatch.elapsedMicroseconds}μs');
+      print(
+        'Complex widget tree rendering: ${stopwatch.elapsedMicroseconds}μs',
+      );
     });
   });
 }

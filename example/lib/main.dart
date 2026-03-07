@@ -17,15 +17,12 @@ class _ZenUIKitExampleAppState extends State<ZenUIKitExampleApp> {
 
   @override
   Widget build(BuildContext context) {
-    return ZenTheme(
-      data: _isDark ? ZenThemeData.dark() : ZenThemeData.light(),
-      child: MaterialApp(
-        title: 'ZenUIKit Example',
-        debugShowCheckedModeBanner: false,
-        home: ExampleHomePage(
-          isDark: _isDark,
-          onThemeToggle: () => setState(() => _isDark = !_isDark),
-        ),
+    return MaterialApp(
+      title: 'ZenUIKit Example',
+      debugShowCheckedModeBanner: false,
+      home: ExampleHomePage(
+        isDark: _isDark,
+        onThemeToggle: () => setState(() => _isDark = !_isDark),
       ),
     );
   }
@@ -41,12 +38,21 @@ class ExampleHomePage extends StatelessWidget {
     required this.onThemeToggle,
   });
 
+  // Color scheme based on theme
+  Color get backgroundColor => isDark ? Colors.grey[850]! : Colors.grey[300]!;
+  Color get shadowLight => isDark ? Colors.grey[800]! : Colors.white;
+  Color get shadowDark => isDark ? Colors.black : Colors.grey[400]!;
+  Color get textPrimary => isDark ? Colors.white : Colors.black87;
+  Color get textSecondary => isDark ? Colors.grey[400]! : Colors.grey[600]!;
+  Color get accentColor => isDark ? Colors.blue[700]! : Colors.blue;
+  
+  // Typography instance
+  ZenTypography get typography => ZenTypography.standard(textColor: textPrimary);
+
   @override
   Widget build(BuildContext context) {
-    final theme = ZenTheme.of(context);
-
     return Scaffold(
-      backgroundColor: theme.colors.background,
+      backgroundColor: backgroundColor,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.all(ZenSpacing.lg),
@@ -59,16 +65,19 @@ class ExampleHomePage extends StatelessWidget {
                 children: [
                   Text(
                     'ZenUIKit',
-                    style: theme.typography.h1,
+                    style: typography.h1,
                   ),
                   ZenButton(
+                    backgroundColor: backgroundColor,
+                    shadowLight: shadowLight,
+                    shadowDark: shadowDark,
                     shape: ZenButtonShape.circle,
                     width: 60,
                     height: 60,
                     onTap: onThemeToggle,
                     child: Icon(
                       isDark ? Icons.light_mode : Icons.dark_mode,
-                      color: theme.colors.textPrimary,
+                      color: textPrimary,
                     ),
                   ),
                 ],
@@ -76,9 +85,7 @@ class ExampleHomePage extends StatelessWidget {
               SizedBox(height: ZenSpacing.sm),
               Text(
                 'A beautiful Neumorphic UI component library',
-                style: theme.typography.body2.copyWith(
-                  color: theme.colors.textSecondary,
-                ),
+                style: typography.body2.copyWith(color: textSecondary),
               ),
               SizedBox(height: ZenSpacing.xl),
 
@@ -93,38 +100,50 @@ class ExampleHomePage extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
                         ZenButton(
+                          backgroundColor: backgroundColor,
+                          shadowLight: shadowLight,
+                          shadowDark: shadowDark,
                           shape: ZenButtonShape.circle,
                           width: 80,
                           height: 80,
-                          onTap: () => _showSnackBar(context, 'Circle button tapped!'),
+                          onTap: () =>
+                              _showSnackBar(context, 'Circle button tapped!'),
                           child: Icon(
                             Icons.favorite,
                             size: 32,
-                            color: theme.colors.textPrimary,
+                            color: textPrimary,
                           ),
                         ),
                         ZenButton(
+                          backgroundColor: backgroundColor,
+                          shadowLight: shadowLight,
+                          shadowDark: shadowDark,
                           shape: ZenButtonShape.rectangle,
                           width: 120,
                           height: 80,
-                          onTap: () => _showSnackBar(context, 'Rectangle button tapped!'),
+                          onTap: () => _showSnackBar(
+                            context,
+                            'Rectangle button tapped!',
+                          ),
                           child: Text(
                             'Click Me',
-                            style: theme.typography.button,
+                            style: typography.button,
                           ),
                         ),
                       ],
                     ),
                     SizedBox(height: ZenSpacing.md),
                     ZenButton(
+                      backgroundColor: accentColor,
                       shape: ZenButtonShape.rectangle,
                       style: ZenButtonStyle.accent,
                       width: double.infinity,
                       height: 60,
-                      onTap: () => _showSnackBar(context, 'Accent button tapped!'),
+                      onTap: () =>
+                          _showSnackBar(context, 'Accent button tapped!'),
                       child: Text(
                         'Accent Button',
-                        style: theme.typography.button.copyWith(
+                        style: typography.button.copyWith(
                           color: Colors.white,
                         ),
                       ),
@@ -144,35 +163,42 @@ class ExampleHomePage extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     ZenContainer(
+                      backgroundColor: backgroundColor,
                       width: 100,
                       height: 100,
                       depth: ZenDepth.flat,
                       child: Center(
                         child: Text(
                           'Flat',
-                          style: theme.typography.body2,
+                          style: typography.body2,
                         ),
                       ),
                     ),
                     ZenContainer(
+                      backgroundColor: backgroundColor,
+                      shadowLight: shadowLight,
+                      shadowDark: shadowDark,
                       width: 100,
                       height: 100,
                       depth: ZenDepth.raised,
                       child: Center(
                         child: Text(
                           'Raised',
-                          style: theme.typography.body2,
+                          style: typography.body2,
                         ),
                       ),
                     ),
                     ZenContainer(
+                      backgroundColor: backgroundColor,
+                      shadowLight: shadowLight,
+                      shadowDark: shadowDark,
                       width: 100,
                       height: 100,
                       depth: ZenDepth.inset,
                       child: Center(
                         child: Text(
                           'Inset',
-                          style: theme.typography.body2,
+                          style: typography.body2,
                         ),
                       ),
                     ),
@@ -190,6 +216,9 @@ class ExampleHomePage extends StatelessWidget {
                 child: Column(
                   children: [
                     ZenDisplay(
+                      backgroundColor: backgroundColor,
+                      shadowLight: shadowLight,
+                      shadowDark: shadowDark,
                       primaryText: '123.45',
                       secondaryText: '1 + 2 × 3 =',
                       width: double.infinity,
@@ -197,6 +226,9 @@ class ExampleHomePage extends StatelessWidget {
                     ),
                     SizedBox(height: ZenSpacing.md),
                     ZenDisplay(
+                      backgroundColor: backgroundColor,
+                      shadowLight: shadowLight,
+                      shadowDark: shadowDark,
                       primaryText: 'Hello World',
                       width: double.infinity,
                       height: 80,
@@ -217,17 +249,37 @@ class ExampleHomePage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Heading 1', style: theme.typography.h1),
+                    Text(
+                      'Heading 1',
+                      style: typography.h1,
+                    ),
                     SizedBox(height: ZenSpacing.sm),
-                    Text('Heading 2', style: theme.typography.h2),
+                    Text(
+                      'Heading 2',
+                      style: typography.h2,
+                    ),
                     SizedBox(height: ZenSpacing.sm),
-                    Text('Heading 3', style: theme.typography.h3),
+                    Text(
+                      'Heading 3',
+                      style: typography.h3,
+                    ),
                     SizedBox(height: ZenSpacing.sm),
-                    Text('Body 1 - Primary body text', style: theme.typography.body1),
+                    Text(
+                      'Body 1 - Primary body text',
+                      style: typography.body1,
+                    ),
                     SizedBox(height: ZenSpacing.sm),
-                    Text('Body 2 - Secondary body text', style: theme.typography.body2),
+                    Text(
+                      'Body 2 - Secondary body text',
+                      style: typography.body2.copyWith(color: textSecondary),
+                    ),
                     SizedBox(height: ZenSpacing.sm),
-                    Text('Caption - Small text', style: theme.typography.caption),
+                    Text(
+                      'Caption - Small text',
+                      style: typography.caption.copyWith(
+                        color: textSecondary,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -238,18 +290,17 @@ class ExampleHomePage extends StatelessWidget {
               _buildSection(
                 context,
                 title: 'Colors',
-                description: 'Zen-inspired color palette',
+                description: 'Example color palette',
                 child: Wrap(
                   spacing: ZenSpacing.sm,
                   runSpacing: ZenSpacing.sm,
                   children: [
-                    _buildColorChip(context, 'Primary', theme.colors.primary),
-                    _buildColorChip(context, 'Secondary', theme.colors.secondary),
-                    _buildColorChip(context, 'Accent', theme.colors.accent),
-                    _buildColorChip(context, 'Success', theme.colors.success),
-                    _buildColorChip(context, 'Warning', theme.colors.warning),
-                    _buildColorChip(context, 'Error', theme.colors.error),
-                    _buildColorChip(context, 'Info', theme.colors.info),
+                    _buildColorChip('Blue', Colors.blue),
+                    _buildColorChip('Green', Colors.green),
+                    _buildColorChip('Orange', Colors.orange),
+                    _buildColorChip('Red', Colors.red),
+                    _buildColorChip('Purple', Colors.purple),
+                    _buildColorChip('Teal', Colors.teal),
                   ],
                 ),
               ),
@@ -268,17 +319,17 @@ class ExampleHomePage extends StatelessWidget {
     required String description,
     required Widget child,
   }) {
-    final theme = ZenTheme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: theme.typography.h2),
+        Text(
+          title,
+          style: typography.h2,
+        ),
         SizedBox(height: ZenSpacing.xs),
         Text(
           description,
-          style: theme.typography.body2.copyWith(
-            color: theme.colors.textSecondary,
-          ),
+          style: typography.body2.copyWith(color: textSecondary),
         ),
         SizedBox(height: ZenSpacing.md),
         child,
@@ -286,8 +337,7 @@ class ExampleHomePage extends StatelessWidget {
     );
   }
 
-  Widget _buildColorChip(BuildContext context, String label, Color color) {
-    final theme = ZenTheme.of(context);
+  Widget _buildColorChip(String label, Color color) {
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: ZenSpacing.md,
@@ -299,7 +349,7 @@ class ExampleHomePage extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: theme.typography.caption.copyWith(
+        style: typography.caption.copyWith(
           color: Colors.white,
           fontWeight: FontWeight.bold,
         ),
@@ -309,10 +359,7 @@ class ExampleHomePage extends StatelessWidget {
 
   void _showSnackBar(BuildContext context, String message) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        duration: const Duration(seconds: 1),
-      ),
+      SnackBar(content: Text(message), duration: const Duration(seconds: 1)),
     );
   }
 }

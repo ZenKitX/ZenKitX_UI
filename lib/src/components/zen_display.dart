@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import '../theme/zen_shadows.dart';
 
 /// A Neumorphic-style display widget for showing text or numbers
-/// 
+///
 /// Features:
 /// - Inset neumorphic effect
 /// - Blinking cursor animation
 /// - Primary and secondary text support
 /// - Customizable text alignment
-/// 
+///
 /// Example:
 /// ```dart
 /// ZenDisplay(
@@ -22,46 +22,46 @@ import '../theme/zen_shadows.dart';
 class ZenDisplay extends StatelessWidget {
   /// Primary text to display (required)
   final String primaryText;
-  
+
   /// Secondary text to display (optional)
   final String? secondaryText;
-  
+
   /// Display width
   final double? width;
-  
+
   /// Display height
   final double? height;
-  
+
   /// Padding inside the display
   final EdgeInsetsGeometry? padding;
-  
+
   /// Margin outside the display
   final EdgeInsetsGeometry? margin;
-  
+
   /// Border radius
   final double borderRadius;
-  
+
   /// Custom primary text style
   final TextStyle? primaryTextStyle;
-  
+
   /// Custom secondary text style
   final TextStyle? secondaryTextStyle;
-  
+
   /// Text alignment
   final TextAlign textAlign;
-  
+
   /// Background color (defaults to Colors.grey[300])
   final Color? backgroundColor;
-  
+
   /// Light shadow color for neumorphic effect
   final Color? shadowLight;
-  
+
   /// Dark shadow color for neumorphic effect
   final Color? shadowDark;
-  
+
   /// Whether to show blinking cursor
   final bool showCursor;
-  
+
   /// Cursor color (defaults to black87)
   final Color? cursorColor;
 
@@ -87,7 +87,7 @@ class ZenDisplay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bgColor = backgroundColor ?? Colors.grey[300]!;
-    
+
     // Generate inset shadows if colors provided
     List<BoxShadow> shadows = [];
     if (shadowLight != null && shadowDark != null) {
@@ -113,17 +113,15 @@ class ZenDisplay extends StatelessWidget {
         crossAxisAlignment: textAlign == TextAlign.right
             ? CrossAxisAlignment.end
             : (textAlign == TextAlign.left
-                ? CrossAxisAlignment.start
-                : CrossAxisAlignment.center),
+                  ? CrossAxisAlignment.start
+                  : CrossAxisAlignment.center),
         children: [
           if (secondaryText != null)
             Text(
               secondaryText!,
-              style: secondaryTextStyle ??
-                  const TextStyle(
-                    fontSize: 16,
-                    color: Colors.black54,
-                  ),
+              style:
+                  secondaryTextStyle ??
+                  const TextStyle(fontSize: 16, color: Colors.black54),
               textAlign: textAlign,
             ),
           if (secondaryText != null) const SizedBox(height: 8),
@@ -131,13 +129,14 @@ class ZenDisplay extends StatelessWidget {
             mainAxisAlignment: textAlign == TextAlign.right
                 ? MainAxisAlignment.end
                 : (textAlign == TextAlign.left
-                    ? MainAxisAlignment.start
-                    : MainAxisAlignment.center),
+                      ? MainAxisAlignment.start
+                      : MainAxisAlignment.center),
             children: [
               Flexible(
                 child: Text(
                   primaryText,
-                  style: primaryTextStyle ??
+                  style:
+                      primaryTextStyle ??
                       const TextStyle(
                         fontSize: 48,
                         fontWeight: FontWeight.w300,
@@ -148,9 +147,7 @@ class ZenDisplay extends StatelessWidget {
                 ),
               ),
               if (showCursor)
-                _BlinkingCursor(
-                  color: cursorColor ?? Colors.black87,
-                ),
+                _BlinkingCursor(color: cursorColor ?? Colors.black87),
             ],
           ),
         ],
