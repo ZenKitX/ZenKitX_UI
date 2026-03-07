@@ -57,7 +57,10 @@ class ExampleHomePage extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('ZenUIKit', style: theme.typography.h1),
+                  Text(
+                    'ZenUIKit',
+                    style: theme.typography.h1,
+                  ),
                   ZenButton(
                     shape: ZenButtonShape.circle,
                     width: 60,
@@ -93,8 +96,7 @@ class ExampleHomePage extends StatelessWidget {
                           shape: ZenButtonShape.circle,
                           width: 80,
                           height: 80,
-                          onTap: () =>
-                              _showSnackBar(context, 'Circle button tapped!'),
+                          onTap: () => _showSnackBar(context, 'Circle button tapped!'),
                           child: Icon(
                             Icons.favorite,
                             size: 32,
@@ -105,10 +107,7 @@ class ExampleHomePage extends StatelessWidget {
                           shape: ZenButtonShape.rectangle,
                           width: 120,
                           height: 80,
-                          onTap: () => _showSnackBar(
-                            context,
-                            'Rectangle button tapped!',
-                          ),
+                          onTap: () => _showSnackBar(context, 'Rectangle button tapped!'),
                           child: Text(
                             'Click Me',
                             style: theme.typography.button,
@@ -122,8 +121,7 @@ class ExampleHomePage extends StatelessWidget {
                       style: ZenButtonStyle.accent,
                       width: double.infinity,
                       height: 60,
-                      onTap: () =>
-                          _showSnackBar(context, 'Accent button tapped!'),
+                      onTap: () => _showSnackBar(context, 'Accent button tapped!'),
                       child: Text(
                         'Accent Button',
                         style: theme.typography.button.copyWith(
@@ -150,7 +148,10 @@ class ExampleHomePage extends StatelessWidget {
                       height: 100,
                       depth: ZenDepth.flat,
                       child: Center(
-                        child: Text('Flat', style: theme.typography.body2),
+                        child: Text(
+                          'Flat',
+                          style: theme.typography.body2,
+                        ),
                       ),
                     ),
                     ZenContainer(
@@ -158,7 +159,10 @@ class ExampleHomePage extends StatelessWidget {
                       height: 100,
                       depth: ZenDepth.raised,
                       child: Center(
-                        child: Text('Raised', style: theme.typography.body2),
+                        child: Text(
+                          'Raised',
+                          style: theme.typography.body2,
+                        ),
                       ),
                     ),
                     ZenContainer(
@@ -166,7 +170,10 @@ class ExampleHomePage extends StatelessWidget {
                       height: 100,
                       depth: ZenDepth.inset,
                       child: Center(
-                        child: Text('Inset', style: theme.typography.body2),
+                        child: Text(
+                          'Inset',
+                          style: theme.typography.body2,
+                        ),
                       ),
                     ),
                   ],
@@ -216,20 +223,11 @@ class ExampleHomePage extends StatelessWidget {
                     SizedBox(height: ZenSpacing.sm),
                     Text('Heading 3', style: theme.typography.h3),
                     SizedBox(height: ZenSpacing.sm),
-                    Text(
-                      'Body 1 - Primary body text',
-                      style: theme.typography.body1,
-                    ),
+                    Text('Body 1 - Primary body text', style: theme.typography.body1),
                     SizedBox(height: ZenSpacing.sm),
-                    Text(
-                      'Body 2 - Secondary body text',
-                      style: theme.typography.body2,
-                    ),
+                    Text('Body 2 - Secondary body text', style: theme.typography.body2),
                     SizedBox(height: ZenSpacing.sm),
-                    Text(
-                      'Caption - Small text',
-                      style: theme.typography.caption,
-                    ),
+                    Text('Caption - Small text', style: theme.typography.caption),
                   ],
                 ),
               ),
@@ -246,11 +244,7 @@ class ExampleHomePage extends StatelessWidget {
                   runSpacing: ZenSpacing.sm,
                   children: [
                     _buildColorChip(context, 'Primary', theme.colors.primary),
-                    _buildColorChip(
-                      context,
-                      'Secondary',
-                      theme.colors.secondary,
-                    ),
+                    _buildColorChip(context, 'Secondary', theme.colors.secondary),
                     _buildColorChip(context, 'Accent', theme.colors.accent),
                     _buildColorChip(context, 'Success', theme.colors.success),
                     _buildColorChip(context, 'Warning', theme.colors.warning),
@@ -315,7 +309,10 @@ class ExampleHomePage extends StatelessWidget {
 
   void _showSnackBar(BuildContext context, String message) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message), duration: const Duration(seconds: 1)),
+      SnackBar(
+        content: Text(message),
+        duration: const Duration(seconds: 1),
+      ),
     );
   }
 }

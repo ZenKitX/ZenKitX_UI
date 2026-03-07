@@ -1,5 +1,5 @@
 /// Zen-inspired spacing system following 8dp grid
-///
+/// 
 /// Provides consistent spacing values throughout the application.
 /// All values are multiples of 4 or 8 for visual harmony.
 class ZenSpacing {

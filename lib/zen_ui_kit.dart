@@ -1,12 +1,10 @@
 /// ZenUIKit - A beautiful Neumorphic UI component library with Zen-inspired design
 ///
 /// This library provides a collection of Neumorphic-style UI components
-/// with smooth animations, light/dark theme support, and customizable styling.
+/// with smooth animations and customizable styling.
 ///
 /// ## Features
 ///
-/// - 🎨 **Zen-inspired Design**: Beautiful color palettes inspired by sand gardens and bamboo forests
-/// - 🌓 **Light/Dark Themes**: Seamless theme switching with carefully crafted colors
 /// - ✨ **Neumorphic Effects**: Soft shadows and depth effects for modern UI
 /// - 🎭 **Smooth Animations**: Fluid transitions and press effects
 /// - 🎯 **Easy to Use**: Simple API with sensible defaults
@@ -17,28 +15,21 @@
 /// ```dart
 /// import 'package:zen_ui_kit/zen_ui_kit.dart';
 ///
-/// // Apply Zen theme to your app
-/// MaterialApp(
-///   home: ZenTheme(
-///     data: ZenThemeData.light(),
-///     child: MyHomePage(),
-///   ),
-/// );
-///
-/// // Use Zen components
+/// // Use Zen components with custom colors
 /// ZenButton(
+///   backgroundColor: Colors.grey[300]!,
+///   shadowDark: Colors.grey[400]!,
+///   shadowLight: Colors.white,
 ///   child: Text('Click Me'),
 ///   onTap: () => print('Tapped!'),
 /// );
 ///
 /// ZenContainer(
+///   backgroundColor: Colors.grey[300]!,
+///   shadowDark: Colors.grey[400]!,
+///   shadowLight: Colors.white,
 ///   child: Text('Content'),
 ///   depth: ZenDepth.raised,
-/// );
-///
-/// ZenDisplay(
-///   primaryText: '123.45',
-///   secondaryText: '1 + 2 =',
 /// );
 /// ```
 ///
@@ -48,19 +39,26 @@
 /// - [ZenContainer]: Neumorphic container with depth effects
 /// - [ZenDisplay]: Display widget for text/numbers with inset effect
 ///
-/// ## Theme System
+/// ## Utilities
 ///
-/// - [ZenTheme]: InheritedWidget for theme management
-/// - [ZenThemeData]: Complete theme configuration
-/// - [ZenColors]: Zen-inspired color palette
 /// - [ZenTypography]: Typography system
 /// - [ZenSpacing]: 8dp grid spacing system
 /// - [ZenShadows]: Neumorphic shadow system
+///
+/// ## Theme Integration
+///
+/// For complete theme management, use ZenThemeKit package:
+/// ```dart
+/// import 'package:zen_theme_kit/zen_theme_kit.dart';
+/// 
+/// ZenTheme(
+///   data: ZenThemeData.sandGarden(),
+///   child: MyApp(),
+/// );
+/// ```
 library;
 
-// Theme System
-export 'src/theme/zen_theme.dart';
-export 'src/theme/zen_colors.dart';
+// Utilities
 export 'src/theme/zen_typography.dart';
 export 'src/theme/zen_spacing.dart';
 export 'src/theme/zen_shadows.dart';

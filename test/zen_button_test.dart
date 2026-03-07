@@ -8,7 +8,13 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            body: ZenButton(child: const Text('Test Button'), onTap: () {}),
+            body: ZenButton(
+              backgroundColor: Colors.grey[300]!,
+              shadowLight: Colors.white,
+              shadowDark: Colors.grey[400]!,
+              child: const Text('Test Button'),
+              onTap: () {},
+            ),
           ),
         ),
       );
@@ -23,6 +29,9 @@ void main() {
         MaterialApp(
           home: Scaffold(
             body: ZenButton(
+              backgroundColor: Colors.grey[300]!,
+              shadowLight: Colors.white,
+              shadowDark: Colors.grey[400]!,
               child: const Text('Test Button'),
               onTap: () => tapped = true,
             ),
@@ -36,15 +45,16 @@ void main() {
       expect(tapped, true);
     });
 
-    testWidgets('does not call onTap when disabled', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('does not call onTap when disabled', (WidgetTester tester) async {
       bool tapped = false;
 
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
             body: ZenButton(
+              backgroundColor: Colors.grey[300]!,
+              shadowLight: Colors.white,
+              shadowDark: Colors.grey[400]!,
               onTap: () => tapped = true,
               enabled: false,
               child: const Text('Test Button'),
@@ -67,6 +77,8 @@ void main() {
           home: Scaffold(
             body: ZenButton(
               backgroundColor: customColor,
+              shadowLight: Colors.white,
+              shadowDark: Colors.red[700]!,
               onTap: () {},
               child: const Text('Test Button'),
             ),
@@ -89,6 +101,9 @@ void main() {
         MaterialApp(
           home: Scaffold(
             body: ZenButton(
+              backgroundColor: Colors.grey[300]!,
+              shadowLight: Colors.white,
+              shadowDark: Colors.grey[400]!,
               shape: ZenButtonShape.circle,
               onTap: () {},
               child: const Icon(Icons.add),
@@ -112,6 +127,9 @@ void main() {
         MaterialApp(
           home: Scaffold(
             body: ZenButton(
+              backgroundColor: Colors.grey[300]!,
+              shadowLight: Colors.white,
+              shadowDark: Colors.grey[400]!,
               shape: ZenButtonShape.rectangle,
               onTap: () {},
               child: const Text('Test'),

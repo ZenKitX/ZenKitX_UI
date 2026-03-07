@@ -7,10 +7,14 @@ void main() {
     testWidgets('renders correctly', (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          home: ZenTheme(
-            data: ZenThemeData.light(),
-            child: const Scaffold(
-              body: ZenContainer(width: 100, height: 100, child: Text('Test')),
+          home: Scaffold(
+            body: ZenContainer(
+              backgroundColor: Colors.grey[300]!,
+              shadowLight: Colors.white,
+              shadowDark: Colors.grey[400]!,
+              width: 100,
+              height: 100,
+              child: const Text('Test'),
             ),
           ),
         ),
@@ -23,15 +27,13 @@ void main() {
     testWidgets('applies flat depth correctly', (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          home: ZenTheme(
-            data: ZenThemeData.light(),
-            child: const Scaffold(
-              body: ZenContainer(
-                width: 100,
-                height: 100,
-                depth: ZenDepth.flat,
-                child: Text('Flat'),
-              ),
+          home: Scaffold(
+            body: ZenContainer(
+              backgroundColor: Colors.grey[300]!,
+              width: 100,
+              height: 100,
+              depth: ZenDepth.flat,
+              child: const Text('Flat'),
             ),
           ),
         ),
@@ -44,15 +46,15 @@ void main() {
     testWidgets('applies raised depth correctly', (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          home: ZenTheme(
-            data: ZenThemeData.light(),
-            child: const Scaffold(
-              body: ZenContainer(
-                width: 100,
-                height: 100,
-                depth: ZenDepth.raised,
-                child: Text('Raised'),
-              ),
+          home: Scaffold(
+            body: ZenContainer(
+              backgroundColor: Colors.grey[300]!,
+              shadowLight: Colors.white,
+              shadowDark: Colors.grey[400]!,
+              width: 100,
+              height: 100,
+              depth: ZenDepth.raised,
+              child: const Text('Raised'),
             ),
           ),
         ),
@@ -65,15 +67,15 @@ void main() {
     testWidgets('applies inset depth correctly', (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          home: ZenTheme(
-            data: ZenThemeData.light(),
-            child: const Scaffold(
-              body: ZenContainer(
-                width: 100,
-                height: 100,
-                depth: ZenDepth.inset,
-                child: Text('Inset'),
-              ),
+          home: Scaffold(
+            body: ZenContainer(
+              backgroundColor: Colors.grey[300]!,
+              shadowLight: Colors.white,
+              shadowDark: Colors.grey[400]!,
+              width: 100,
+              height: 100,
+              depth: ZenDepth.inset,
+              child: const Text('Inset'),
             ),
           ),
         ),
@@ -86,15 +88,14 @@ void main() {
     testWidgets('applies custom background color', (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          home: ZenTheme(
-            data: ZenThemeData.light(),
-            child: const Scaffold(
-              body: ZenContainer(
-                width: 100,
-                height: 100,
-                backgroundColor: Colors.blue,
-                child: Text('Custom'),
-              ),
+          home: Scaffold(
+            body: ZenContainer(
+              backgroundColor: Colors.blue,
+              shadowLight: Colors.white,
+              shadowDark: Colors.blue[700]!,
+              width: 100,
+              height: 100,
+              child: const Text('Custom'),
             ),
           ),
         ),
@@ -107,31 +108,37 @@ void main() {
     testWidgets('applies different shapes', (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          home: ZenTheme(
-            data: ZenThemeData.light(),
-            child: const Scaffold(
-              body: Column(
-                children: [
-                  ZenContainer(
-                    width: 100,
-                    height: 100,
-                    shape: ZenContainerShape.circle,
-                    child: Text('Circle'),
-                  ),
-                  ZenContainer(
-                    width: 100,
-                    height: 100,
-                    shape: ZenContainerShape.rectangle,
-                    child: Text('Rectangle'),
-                  ),
-                  ZenContainer(
-                    width: 100,
-                    height: 100,
-                    shape: ZenContainerShape.roundedRectangle,
-                    child: Text('Rounded'),
-                  ),
-                ],
-              ),
+          home: Scaffold(
+            body: Column(
+              children: [
+                ZenContainer(
+                  backgroundColor: Colors.grey[300]!,
+                  shadowLight: Colors.white,
+                  shadowDark: Colors.grey[400]!,
+                  width: 100,
+                  height: 100,
+                  shape: ZenContainerShape.circle,
+                  child: const Text('Circle'),
+                ),
+                ZenContainer(
+                  backgroundColor: Colors.grey[300]!,
+                  shadowLight: Colors.white,
+                  shadowDark: Colors.grey[400]!,
+                  width: 100,
+                  height: 100,
+                  shape: ZenContainerShape.rectangle,
+                  child: const Text('Rectangle'),
+                ),
+                ZenContainer(
+                  backgroundColor: Colors.grey[300]!,
+                  shadowLight: Colors.white,
+                  shadowDark: Colors.grey[400]!,
+                  width: 100,
+                  height: 100,
+                  shape: ZenContainerShape.roundedRectangle,
+                  child: const Text('Rounded'),
+                ),
+              ],
             ),
           ),
         ),

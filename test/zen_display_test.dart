@@ -6,11 +6,12 @@ void main() {
   group('ZenDisplay', () {
     testWidgets('renders primary text correctly', (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: ZenTheme(
-            data: ZenThemeData.light(),
-            child: const Scaffold(
-              body: ZenDisplay(primaryText: '123.45', width: 200, height: 150),
+        const MaterialApp(
+          home: Scaffold(
+            body: ZenDisplay(
+              primaryText: '123.45',
+              width: 200,
+              height: 150,
             ),
           ),
         ),
@@ -20,20 +21,15 @@ void main() {
       expect(find.text('123.45'), findsOneWidget);
     });
 
-    testWidgets('renders primary and secondary text', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('renders primary and secondary text', (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: ZenTheme(
-            data: ZenThemeData.light(),
-            child: const Scaffold(
-              body: ZenDisplay(
-                primaryText: '42',
-                secondaryText: '1 + 2 =',
-                width: 200,
-                height: 150,
-              ),
+        const MaterialApp(
+          home: Scaffold(
+            body: ZenDisplay(
+              primaryText: '42',
+              secondaryText: '1 + 2 =',
+              width: 200,
+              height: 150,
             ),
           ),
         ),
@@ -46,16 +42,13 @@ void main() {
 
     testWidgets('applies custom text styles', (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: ZenTheme(
-            data: ZenThemeData.light(),
-            child: const Scaffold(
-              body: ZenDisplay(
-                primaryText: 'Custom',
-                primaryTextStyle: TextStyle(fontSize: 32, color: Colors.red),
-                width: 200,
-                height: 100,
-              ),
+        const MaterialApp(
+          home: Scaffold(
+            body: ZenDisplay(
+              primaryText: 'Custom',
+              primaryTextStyle: TextStyle(fontSize: 32, color: Colors.red),
+              width: 200,
+              height: 100,
             ),
           ),
         ),
@@ -68,16 +61,13 @@ void main() {
     testWidgets('applies text alignment', (WidgetTester tester) async {
       // Test left alignment
       await tester.pumpWidget(
-        MaterialApp(
-          home: ZenTheme(
-            data: ZenThemeData.light(),
-            child: const Scaffold(
-              body: ZenDisplay(
-                primaryText: 'Test',
-                textAlign: TextAlign.left,
-                width: 300,
-                height: 150,
-              ),
+        const MaterialApp(
+          home: Scaffold(
+            body: ZenDisplay(
+              primaryText: 'Test',
+              textAlign: TextAlign.left,
+              width: 300,
+              height: 150,
             ),
           ),
         ),
@@ -89,16 +79,13 @@ void main() {
 
     testWidgets('shows cursor when enabled', (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: ZenTheme(
-            data: ZenThemeData.light(),
-            child: const Scaffold(
-              body: ZenDisplay(
-                primaryText: 'Test',
-                showCursor: true,
-                width: 200,
-                height: 150,
-              ),
+        const MaterialApp(
+          home: Scaffold(
+            body: ZenDisplay(
+              primaryText: 'Test',
+              showCursor: true,
+              width: 200,
+              height: 150,
             ),
           ),
         ),
@@ -110,16 +97,13 @@ void main() {
 
     testWidgets('applies custom background color', (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: ZenTheme(
-            data: ZenThemeData.light(),
-            child: const Scaffold(
-              body: ZenDisplay(
-                primaryText: 'Custom BG',
-                backgroundColor: Colors.blue,
-                width: 200,
-                height: 150,
-              ),
+        const MaterialApp(
+          home: Scaffold(
+            body: ZenDisplay(
+              primaryText: 'Custom BG',
+              backgroundColor: Colors.blue,
+              width: 200,
+              height: 150,
             ),
           ),
         ),
